@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Personal Profile</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>Dodo</h1>
+            <p>I am a final-year student passionate about technology and currently diving deep into frontend development!</p>
+            <h2>My Skills</h2>
+            <ul>
+                <li>HTML(In Progress)</li>
+                <li>CSS(In Progress)</li>
+                <li>JavaScript(Coming Soon)</li>
+                <li>Piano(Past)</li>
+            </ul>
+
+            <h2>My Projects</h2>
+            <p>Here is a project I am working on:</p>
+            <!--We'll add a link later-->
+            <a href="'#">My First Websites</a>
+
+            <button id="greetButton">Say Hello!</button>
+            <h2>Skill Details</h2>
+            <div class="skill-buttons">
+                <button class="skill-btn" data-skill="html">HTML</button>
+                <button class="skill-btn" data-skill="css">CSS</button>
+                <button class="skill-btn" data-skill="js">JavaScript</button>
+            </div>
+        </div>
+        <div id="skill-display" class="skill-display">
+            <p>Click a button above to see what I've learned about each technology.</p>
+        </div>
+        
+        <script>
+            //We will add the interactive functionality here later
+            const skillButtons = document.querySelectorAll('.skill-btn');
+            const skillDisplay = document.getElementById('skill-display');
+            const skillDetails={
+                html: "I've learned semantic HTML structure, forms, accessibility basics, and how to create proper document structure. Just kidding!",
+                css: "I can style pages with colors, layouts using Flexbox, responsive design basics, and create modern-looking components.",
+                js: "I'm learning DOM manipulation, event handling, and how to make web pages interactive and dynamic."
+            };
+
+            skillButtons.forEach(button =>{
+                button.addEventListener('click', function(){
+                    const skill = this.getAttribute('data-skill');
+                    skillDisplay.innerHTML = `<p><strong>${this.textContent}:</strong> ${skillDetails[skill]}</p>`;
+                })
+            })
+            const greetButton = document.getElementById('greetButton');
+            greetButton.addEventListener('click', function(){
+                const userName = "Dodo";
+                const currentTime = new Date().getHours();
+                let greeting;
+
+                if(currentTime < 12){
+                    greeting = "Good morning";
+                }else if(currentTime < 18){
+                    greeting = "Good afternoon";
+                }else{
+                    greeting = "Good evening";
+                }
+
+                alert(`${greeting}! I'm ${userName}. Thanks for visiting my profile!`);
+            });
+            document.getElementById('greetButton').addEventListener('click', function(){
+                alert('Hello! My name is Your Name.');
+            });
+        </script>
+    </body>
+</html>
